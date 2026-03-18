@@ -434,10 +434,11 @@ rows_a = [
     ("Reported EBITDA FY2023", 628585, "£", "Per Companies House filed accounts FY2023"),
     ("Add back: Non-recurring legal fees", 15000, "£", "One-off transaction/HR advisory within £60,495 total legal & professional"),
     ("Deduct: Normalised management salary", -100000, "£", "Market rate for MD of £3.7M rev UK manufacturer; Robert Half UK Salary Guide 2023"),
-    ("Normalised EBITDA", 543585, "£", "= 628,585 + 15,000 − 100,000"),
+    ("Normalised EBITDA", 543585, "£", "628,585 + 15,000 − 100,000"),
 ]
+calc_labels_a = {"Normalised EBITDA"}
 for label, val, unit, just in rows_a:
-    is_calc = "=" in just
+    is_calc = label in calc_labels_a
     fn = f_default if is_calc else f_blue
     ws_assum.cell(row=r, column=1, value=label).font = fn
     ws_assum.cell(row=r, column=2, value=val).font = fn
@@ -449,7 +450,7 @@ for label, val, unit, just in rows_a:
         for c in range(1, 5):
             ws_assum.cell(row=r, column=c).font = f_bold
             ws_assum.cell(row=r, column=c).border = border_subtotal
-    ws_assum.row_dimensions[r].height = 14 if "=" not in just else 14
+    ws_assum.row_dimensions[r].height = 14
     r += 1
 
 write_spacer(ws_assum, r, col_end_a); r += 1
@@ -459,16 +460,17 @@ write_section_header(ws_assum, r, 1, col_end_a, "(B) Deal Structure / Sources & 
 
 rows_b = [
     ("Entry EV", ENTRY_EV, "£", "5.2x normalised EBITDA; Clearwater / Argos Index UK SME mfg multiples 4.5x–6.5x (2022–23)"),
-    ("Entry EV/EBITDA multiple", ENTRY_MULTIPLE, "x", "= Entry EV / Normalised EBITDA"),
+    ("Entry EV/EBITDA multiple", ENTRY_MULTIPLE, "x", "Entry EV / Normalised EBITDA"),
     ("Transaction costs (% of EV)", TXN_COSTS_PCT, "%", "BVCA 2023 SME deal cost data; covers legal, DD, advisory"),
-    ("Transaction costs (£)", TXN_COSTS, "£", "= 3.0% × £2,825,000"),
-    ("Total Uses", TOTAL_USES, "£", "= Entry EV + Transaction costs"),
+    ("Transaction costs (£)", TXN_COSTS, "£", "3.0% × £2,825,000"),
+    ("Total Uses", TOTAL_USES, "£", "Entry EV + Transaction costs"),
     ("Senior Term Loan", SENIOR_TL, "£", "2.76x normalised EBITDA; Barclays/Lloyds SME leveraged finance guidance 2.5–3.5x"),
-    ("Equity Invested", EQUITY_INVESTED, "£", "= Total Uses − Senior Term Loan"),
+    ("Equity Invested", EQUITY_INVESTED, "£", "Total Uses − Senior Term Loan"),
     ("RCF Facility (undrawn)", RCF_FACILITY, "£", "Working capital buffer; undrawn at entry"),
 ]
+calc_labels_b = {"Entry EV/EBITDA multiple", "Transaction costs (£)", "Total Uses", "Equity Invested"}
 for label, val, unit, just in rows_b:
-    is_calc = "=" in just
+    is_calc = label in calc_labels_b
     fn = f_default if is_calc else f_blue
     ws_assum.cell(row=r, column=1, value=label).font = fn
     cell_v = ws_assum.cell(row=r, column=2, value=val)
